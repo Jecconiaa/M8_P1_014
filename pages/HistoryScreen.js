@@ -2,10 +2,10 @@ import React, { useState, useCallback, useContext } from 'react';
 import { View, Text, SafeAreaView, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
-import { AuthContext } from '../Context/AuthContext';
+//import { AuthContext } from '../Context/AuthContext';
 
 export default function HistoryScreen({ navigation }) {
-  const { userData } = useContext(AuthContext);
+  //const { userData } = useContext(AuthContext);
 
   const [historyData, setHistoryData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -16,7 +16,7 @@ export default function HistoryScreen({ navigation }) {
   const [isLastPage, setIsLastPage] = useState(false);
 
   // URL Backend (Pakai IP Laptop)
-  const BASE_URL = "http://192.168.1.113:8080/api/presensi";
+  const BASE_URL = "http://192.168.0.214:8080/api/presensi";
 
   // FUNGSI GET API DENGAN PAGINATION
   const fetchAttendanceData = async (targetPage = 0) => {
@@ -25,8 +25,7 @@ export default function HistoryScreen({ navigation }) {
     setIsLoading(true);
 
     try {
-      // Memanggil API Spring Boot
-      const response = await fetch(`${BASE_URL}/history/${userData.nim_mhs}?page=${targetPage}&size=10`);
+      const response = await fetch(`${BASE_URL}/history/0325260031?page=${targetPage}&size=10`);
       const json = await response.json();
 
       // Spring Boot Pageable menyimpan array di dalam properti 'content'
