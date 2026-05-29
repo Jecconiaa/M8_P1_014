@@ -1,35 +1,61 @@
+import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import HomeScreen from './pages/HomeScreen'; // 
-import HistoryScreen from './pages/HistoryScreen';
-import DetailScreen from './pages/DetailScreen';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { MaterialIcons } from '@expo/vector-icons'; 
 
-const Stack = createNativeStackNavigator();
+// Import screen lo
+import HomeScreen from './pages/HomeScreen';
+import HistoryScreen from './pages/HistoryScreen';
+import LocationScreen from './pages/LocationScreen'; 
+
+const Tab = createBottomTabNavigator();
 
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator>
-        {/* Screen utama pas app dibuka */}
-        <Stack.Screen 
+      <Tab.Navigator
+        screenOptions={{
+          tabBarActiveTintColor: "#005640", // Warna ijo gelap khas modul
+          headerShown: false, // Biar header bawaan ga dobel
+        }}
+      >
+        {/* Menu 1: Beranda */}
+        <Tab.Screen 
           name="Home" 
           component={HomeScreen} 
-          options={{ title: 'Scanner Presensi' }} 
+          options={{
+            tabBarLabel: "Beranda",
+            tabBarIcon: ({ color }) => (
+              <MaterialIcons name="home" size={24} color={color} />
+            ),
+          }} 
         />
 
-        <Stack.Screen 
-          name="HistoryTab" 
+        {/* Menu 2: Riwayat */}
+        <Tab.Screen 
+          name="History" 
           component={HistoryScreen} 
-          options={{ title: 'Riwayat Presensi' }} 
-        />
-
-        <Stack.Screen 
-          name="Detail" 
-          component={DetailScreen} 
-          options={{ title: 'Detail Presensi' }} 
+          options={{
+            tabBarLabel: "Riwayat",
+            tabBarIcon: ({ color }) => (
+              <MaterialIcons name="history" size={24} color={color} />
+            ),
+          }} 
         />
         
-      </Stack.Navigator>
+        {/* Menu 3: Lokasi */}
+        <Tab.Screen
+          name="Location"
+          component={LocationScreen}
+          options={{
+            tabBarLabel: "Lokasi",
+            tabBarIcon: ({ color }) => (
+              <MaterialIcons name="location-on" size={24} color={color} />
+            ),
+          }}
+        />
+        
+      </Tab.Navigator>
     </NavigationContainer>
   );
 }
